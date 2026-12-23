@@ -24,7 +24,7 @@ winget install -e --id Gyan.FFmpeg
 winget install -e --id Ollama.Ollama
 ```
 
-Reopen PowerShell and repeat the checks. Launch Ollama from Start if the server is unreachable. Use a full FFmpeg build with ffprobe, libass and libx264. AMF also needs a compatible AMD driver. An encoder listing alone does not prove hardware encoding works.
+Reopen PowerShell and repeat the checks. Launch Ollama from Start if the server is unreachable. Use a full FFmpeg 7 or newer build with ffprobe, libass and libx264. AMF also needs a compatible AMD driver. An encoder listing alone does not prove hardware encoding works.
 
 ## Install the desktop app
 
@@ -105,3 +105,7 @@ makensis setup.nsi
 Leave the GPU box unchecked to use CPU processing. Whisper uses up to four threads, Ollama receives num_gpu=0 and num_thread=2, and libx264 uses four encoding threads. These settings do not cap overall system use. Check the PROCESSOR column of `ollama ps` during selection to confirm the server is using CPU. The app does not change voltages, clocks, power limits or fan settings. It does not monitor temperature or shut down automatically if hardware overheats.
 
 The whole audio track is transcribed in memory. Qwen scores at most 30 candidates for up to three requested clips, or ten candidates per requested clip for larger counts. Sampling evenly across the recording saves time but can miss highlights. Two-hour videos have not been benchmarked on the target PC. Start with a short test and keep the PC ventilated.
+
+## 0.2.1 export fix
+
+This version loads FFmpeg filter graphs with -/filter:v and checks FFmpeg before transcription. For an existing installation, close the app, run Cutroom-Update-0.2.1.exe and reopen from Start. Retry the original video. Earlier builds did not save the transcript or selections after a failed export. The update leaves the local AI models alone.
