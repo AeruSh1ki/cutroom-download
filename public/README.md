@@ -102,6 +102,6 @@ makensis setup.nsi
 
 ## Long videos and hardware use
 
-Leave the GPU box unchecked to use CPU processing. Whisper uses up to four threads, Ollama receives num_gpu=0 and num_thread=4, and libx264 uses four encoding threads. These settings do not cap overall system use. Check the PROCESSOR column of `ollama ps` during selection to confirm the server is using CPU. The app does not change voltages, clocks, power limits or fan settings. It does not monitor temperature or shut down automatically if hardware overheats.
+Leave the GPU box unchecked to use CPU processing. Whisper uses up to four threads, Ollama receives num_gpu=0 and num_thread=2, and libx264 uses four encoding threads. These settings do not cap overall system use. Check the PROCESSOR column of `ollama ps` during selection to confirm the server is using CPU. The app does not change voltages, clocks, power limits or fan settings. It does not monitor temperature or shut down automatically if hardware overheats.
 
 The whole audio track is transcribed in memory. Qwen scores at most 30 candidates for up to three requested clips, or ten candidates per requested clip for larger counts. Sampling evenly across the recording saves time but can miss highlights. Two-hour videos have not been benchmarked on the target PC. Start with a short test and keep the PC ventilated.
